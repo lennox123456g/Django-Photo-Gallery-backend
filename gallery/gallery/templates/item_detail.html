@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ item.title }}</title>
+</head>
+<body>
+    <h1>{{ item.title }}</h1>
+    <p>{{ item.description }}</p>
+    <h2>Photos</h2>
+    <ul>
+        {% for photo in item.photos.all %}
+            <li>
+                <a href="{% url 'photo_detail' photo.pk %}">
+                    <img src="{{ photo.thumbnail }}" alt="Thumbnail of Photo">
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
